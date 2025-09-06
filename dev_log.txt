@@ -1,0 +1,7 @@
+importing the global css file as this in main.jsx: 
+import "./styles/fonts.css";
+import "./styles/index.css";
+
+# ---------------------------------------------------------------------------- #
+#                                     next                                     #
+# ---------------------------------------------------------------------------- #

@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 import { checkOTP } from "../../utils/auth";
+import { getCookie, setCookie } from "../../utils/cookie";
+import { useNavigate } from "react-router-dom";
 
 function CheckOTPForm({ mobile, setStep }) {
+  const navigate = useNavigate();
   const [code, setCode] = useState("");
   const submitHandler = async (event) => {
     event.preventDefault();
-    console.log(code);
+    // console.log(code);
 
     if (code.length !== 5) {
       toast.warn("کد ورود 5 رقمی را وارد کنید");
@@ -15,6 +18,19 @@ function CheckOTPForm({ mobile, setStep }) {
 
     //code is right, let's check it
     const { data, error } = await checkOTP({ mobile, code });
+    if (error && error.status === 401) {
+      toast.error("کد شما اشتباه است یا منقضی شده است");
+      return;
+    } else if (error && error.status !== 401) {
+      toast.error("خطایی پیش آمده لطفا مجددا امتحان کنید");
+      return;
+    }
+
+    if (data) {
+      const { accessToken, refreshToken } = data.data;
+      setCookie({ accessToken, refreshToken });
+      navigate("/");
+    }
   };
   return (
     <form onSubmit={submitHandler}>

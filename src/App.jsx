@@ -1,23 +1,21 @@
-import { useState } from "react";
-import api from "./configs/api";
-import SendOTPForm from "./components/templates/SendOTPForm";
-import CheckOTPForm from "./components/templates/CheckOTPForm";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
+import HomePage from "./pages/HomePage";
+import AuthPage from "./pages/AuthPage";
+import NotFound from "./pages/NotFound";
 
 function App() {
-  const [step, setStep] = useState(1);
-  const [mobile, setMobile] = useState("");
-
   // api.get("category").then((res) => console.log(res));
   // console.log(response);
   return (
-    <div>
-      {step === 1 && (
-        <SendOTPForm setStep={setStep} mobile={mobile} setMobile={setMobile} />
-      )}
-      {step === 2 && <CheckOTPForm mobile={mobile} setStep={setStep} />}
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/auth" element={<AuthPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       <ToastContainer position="bottom-right" />
-    </div>
+    </BrowserRouter>
   );
 }
 

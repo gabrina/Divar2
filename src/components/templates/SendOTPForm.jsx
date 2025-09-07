@@ -5,7 +5,9 @@ import { sendOTP } from "../../utils/auth";
 function SendOTPForm({ setStep, mobile, setMobile }) {
   const submitHandler = async (event) => {
     event.preventDefault();
-    if (mobile.length !== 11) {
+
+    const iranPhoneRegex = /^(?:(?:0098|98|0)?9\d{9})$/;
+    if (!iranPhoneRegex.test(mobile)) {
       toast.warn("شماره همراه اشتباه است");
       return;
     }

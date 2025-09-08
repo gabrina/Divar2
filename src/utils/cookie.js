@@ -5,7 +5,7 @@ const setCookie = ({ accessToken, refreshToken }) => {
 
 const getCookie = (tokenName) => {
   const token = document.cookie.trim().split(";").find((item) => item.trim().split("=")[0] === tokenName);
-  return token.trim().split("=")[1];
+  return token?.trim().split("=")[1];
 };
 
 export { setCookie, getCookie };
